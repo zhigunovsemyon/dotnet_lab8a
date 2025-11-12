@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36616.10 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "dotnet_lab8a", "dotnet_lab8a.csproj", "{CFE893D1-CD75-468F-8D68-9B645763EEDE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CFE893D1-CD75-468F-8D68-9B645763EEDE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CFE893D1-CD75-468F-8D68-9B645763EEDE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CFE893D1-CD75-468F-8D68-9B645763EEDE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CFE893D1-CD75-468F-8D68-9B645763EEDE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {91C523E8-0F57-4FDB-9768-FCA5AB75D823}
+	EndGlobalSection
+EndGlobal
