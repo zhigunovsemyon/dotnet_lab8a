@@ -92,6 +92,7 @@
 			// 
 			// textBoxPath
 			// 
+			this.textBoxPath.Dock = DockStyle.Fill;
 			this.textBoxPath.Location = new Point(48, 3);
 			this.textBoxPath.Name = "textBoxPath";
 			this.textBoxPath.ReadOnly = true;

@@ -3,8 +3,23 @@ namespace dotnet_lab8a;
 /// <summary> Форма редактора </summary>
 public partial class FormMain : Form
 {
+	private FileSystemWatcher _watcher = new();
+
 	/// <summary> Конструктор формы </summary>
-	public FormMain () => this.InitializeComponent();
+	public FormMain ()
+	{
+		this.InitializeComponent();
+		this._watcher.NotifyFilter = NotifyFilters.LastWrite 
+			| NotifyFilters.Security 
+			| NotifyFilters.Attributes;
+
+		this._watcher.Changed += Load_File;
+
+		//todo: удаление файла
+		this._watcher.Error += DropTextFile;
+		this._watcher.Deleted += DropTextFile;
+		this._watcher.Renamed += DropTextFile;
+	}
 
 	/// <summary> Обработка нажатия на кнопку выбора файла  </summary>
 	private void buttonSelectFile_Click (object sender, EventArgs e)
@@ -12,6 +27,29 @@ public partial class FormMain : Form
 		if (DialogResult.OK != this.openFileDialog.ShowDialog()) {
 			return;
 		}
+
+		this.DropTextFile(null, EventArgs.Empty);
 		this.textBoxPath.Text = this.openFileDialog.FileName;
+		this._watcher.Path = Path.GetDirectoryName(this.openFileDialog.FileName) ?? "";
+		this._watcher.Filter = Path.GetFileName(this.openFileDialog.FileName);
+		this.Load_File(null, EventArgs.Empty);
+	}
+
+	/// <summary> Обработка по обновлению выводимого текста </summary>
+	private void Load_File(object? sender, EventArgs e)
+	{
+		this._watcher.EnableRaisingEvents = true;
+		var filename = this.openFileDialog.FileName;
+
+		using (var file = File.OpenText(filename)) {
+			this.textBoxFile.Text = file.ReadToEnd();
+		}
+	}
+
+	private void DropTextFile (object? sender, EventArgs e) 
+	{
+		this._watcher.EnableRaisingEvents = false;
+		this.textBoxFile.Clear();
+		this.textBoxPath.Clear();
 	}
 }
