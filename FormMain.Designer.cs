@@ -94,6 +94,7 @@
 			// 
 			this.textBoxPath.Location = new Point(48, 3);
 			this.textBoxPath.Name = "textBoxPath";
+			this.textBoxPath.ReadOnly = true;
 			this.textBoxPath.Size = new Size(361, 23);
 			this.textBoxPath.TabIndex = 1;
 			// 
