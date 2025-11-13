@@ -33,6 +33,8 @@
 			this.tableLayoutPanel2 = new TableLayoutPanel();
 			this.labelPath = new Label();
 			this.textBoxPath = new TextBox();
+			this.buttonSelectFile = new Button();
+			this.openFileDialog = new OpenFileDialog();
 			this.tableLayoutPanel1.SuspendLayout();
 			this.tableLayoutPanel2.SuspendLayout();
 			this.SuspendLayout();
@@ -64,11 +66,13 @@
 			// 
 			// tableLayoutPanel2
 			// 
-			this.tableLayoutPanel2.ColumnCount = 2;
+			this.tableLayoutPanel2.ColumnCount = 3;
 			this.tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 45F));
 			this.tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+			this.tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 74F));
 			this.tableLayoutPanel2.Controls.Add(this.labelPath, 0, 0);
 			this.tableLayoutPanel2.Controls.Add(this.textBoxPath, 1, 0);
+			this.tableLayoutPanel2.Controls.Add(this.buttonSelectFile, 2, 0);
 			this.tableLayoutPanel2.Dock = DockStyle.Fill;
 			this.tableLayoutPanel2.Location = new Point(5, 310);
 			this.tableLayoutPanel2.Name = "tableLayoutPanel2";
@@ -88,11 +92,26 @@
 			// 
 			// textBoxPath
 			// 
-			this.textBoxPath.Dock = DockStyle.Fill;
 			this.textBoxPath.Location = new Point(48, 3);
 			this.textBoxPath.Name = "textBoxPath";
-			this.textBoxPath.Size = new Size(435, 23);
+			this.textBoxPath.Size = new Size(361, 23);
 			this.textBoxPath.TabIndex = 1;
+			// 
+			// buttonSelectFile
+			// 
+			this.buttonSelectFile.Location = new Point(415, 3);
+			this.buttonSelectFile.Name = "buttonSelectFile";
+			this.buttonSelectFile.Size = new Size(68, 23);
+			this.buttonSelectFile.TabIndex = 2;
+			this.buttonSelectFile.Text = "Открыть";
+			this.buttonSelectFile.UseVisualStyleBackColor = true;
+			this.buttonSelectFile.Click += this.button1_Click;
+			// 
+			// openFileDialog
+			// 
+			this.openFileDialog.Filter = "Текстовый файл (*.txt)|*.txt|Все файлы (*.*)|*.*";
+			this.openFileDialog.RestoreDirectory = true;
+			this.openFileDialog.SelectReadOnly = false;
 			// 
 			// FormMain
 			// 
@@ -117,5 +136,7 @@
 		private TableLayoutPanel tableLayoutPanel2;
 		private Label labelPath;
 		private TextBox textBoxPath;
+		private OpenFileDialog openFileDialog;
+		private Button buttonSelectFile;
 	}
 }
