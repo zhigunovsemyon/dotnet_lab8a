@@ -3,6 +3,7 @@ namespace dotnet_lab8a;
 /// <summary> Форма редактора </summary>
 public partial class FormMain : Form
 {
+	/// <summary> Наблюдатель за файлом </summary>
 	private readonly FileSystemWatcher _watcher = new();
 
 	/// <summary> Конструктор формы </summary>
@@ -41,15 +42,10 @@ public partial class FormMain : Form
 		var filename = this.openFileDialog.FileName;
 		Thread.Sleep(TimeSpan.FromSeconds(0.11));
 		var tb = this.textBoxFile;
-		tb.Invoke(() => { tb.Clear(); });
+		tb.Invoke(() => tb.Clear());
 
 		try {
-			using var file = File.OpenText(filename);
-			tb.Invoke(() => {
-				while (!file.EndOfStream) {
-					tb.Text += file.ReadLine() + "\r\n";
-				}
-			});
+			tb.Invoke(() => { tb.Lines = File.ReadAllLines(filename); });
 			this._watcher.EnableRaisingEvents = true;
 		}
 		catch (System.Exception ex) {
@@ -70,7 +66,7 @@ public partial class FormMain : Form
 	{
 		var filename = this.openFileDialog.FileName;
 		var tb = this.textBoxFile;
-		if (tb.Text == "") {
+		if (string.IsNullOrWhiteSpace(filename)) {
 			MessageBox.Show("Не выбран открытый файл!");
 			return;
 		}
