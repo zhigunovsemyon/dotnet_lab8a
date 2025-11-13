@@ -34,6 +34,7 @@
 			this.labelPath = new Label();
 			this.textBoxPath = new TextBox();
 			this.buttonSelectFile = new Button();
+			this.buttonSave = new Button();
 			this.openFileDialog = new OpenFileDialog();
 			this.tableLayoutPanel1.SuspendLayout();
 			this.tableLayoutPanel2.SuspendLayout();
@@ -70,13 +71,15 @@
 			// 
 			// tableLayoutPanel2
 			// 
-			this.tableLayoutPanel2.ColumnCount = 3;
+			this.tableLayoutPanel2.ColumnCount = 4;
 			this.tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 45F));
 			this.tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-			this.tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 74F));
+			this.tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 72F));
+			this.tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 85F));
 			this.tableLayoutPanel2.Controls.Add(this.labelPath, 0, 0);
 			this.tableLayoutPanel2.Controls.Add(this.textBoxPath, 1, 0);
 			this.tableLayoutPanel2.Controls.Add(this.buttonSelectFile, 2, 0);
+			this.tableLayoutPanel2.Controls.Add(this.buttonSave, 3, 0);
 			this.tableLayoutPanel2.Dock = DockStyle.Fill;
 			this.tableLayoutPanel2.Location = new Point(5, 310);
 			this.tableLayoutPanel2.Name = "tableLayoutPanel2";
@@ -100,18 +103,30 @@
 			this.textBoxPath.Location = new Point(48, 3);
 			this.textBoxPath.Name = "textBoxPath";
 			this.textBoxPath.ReadOnly = true;
-			this.textBoxPath.Size = new Size(361, 23);
+			this.textBoxPath.Size = new Size(278, 23);
 			this.textBoxPath.TabIndex = 1;
 			// 
 			// buttonSelectFile
 			// 
-			this.buttonSelectFile.Location = new Point(415, 3);
+			this.buttonSelectFile.Dock = DockStyle.Fill;
+			this.buttonSelectFile.Location = new Point(332, 3);
 			this.buttonSelectFile.Name = "buttonSelectFile";
-			this.buttonSelectFile.Size = new Size(68, 23);
+			this.buttonSelectFile.Size = new Size(66, 24);
 			this.buttonSelectFile.TabIndex = 2;
 			this.buttonSelectFile.Text = "Открыть";
 			this.buttonSelectFile.UseVisualStyleBackColor = true;
 			this.buttonSelectFile.Click += this.buttonSelectFile_Click;
+			// 
+			// buttonSave
+			// 
+			this.buttonSave.Dock = DockStyle.Fill;
+			this.buttonSave.Location = new Point(404, 3);
+			this.buttonSave.Name = "buttonSave";
+			this.buttonSave.Size = new Size(79, 24);
+			this.buttonSave.TabIndex = 3;
+			this.buttonSave.Text = "Сохранить";
+			this.buttonSave.UseVisualStyleBackColor = true;
+			this.buttonSave.Click += this.buttonSave_Click;
 			// 
 			// openFileDialog
 			// 
@@ -144,5 +159,6 @@
 		private TextBox textBoxPath;
 		private OpenFileDialog openFileDialog;
 		private Button buttonSelectFile;
+		private Button buttonSave;
 	}
 }

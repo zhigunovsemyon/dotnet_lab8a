@@ -3,7 +3,7 @@ namespace dotnet_lab8a;
 /// <summary> Форма редактора </summary>
 public partial class FormMain : Form
 {
-	private FileSystemWatcher _watcher = new();
+	private readonly FileSystemWatcher _watcher = new();
 
 	/// <summary> Конструктор формы </summary>
 	public FormMain ()
@@ -55,7 +55,6 @@ public partial class FormMain : Form
 		catch (System.Exception ex) {
 			MessageBox.Show($"При чтении {filename} возникла ошибка: \r\n{ex.Message}");
 		}
-
 	}
 
 	/// <summary> Сброс полей и наблюдателя </summary>
@@ -64,5 +63,23 @@ public partial class FormMain : Form
 		this._watcher.EnableRaisingEvents = false;
 		this.textBoxFile.Clear();
 		this.textBoxPath.Clear();
+	}
+
+	/// <summary> Запись в файл </summary>
+	private void buttonSave_Click (object sender, EventArgs e)
+	{
+		var filename = this.openFileDialog.FileName;
+		var tb = this.textBoxFile;
+		if (tb.Text == "") {
+			MessageBox.Show("Не выбран открытый файл!");
+			return;
+		}
+
+		try {
+			File.WriteAllLines(filename, tb.Lines);
+		}
+		catch (System.Exception ex) {
+			MessageBox.Show($"При записи {filename} возникла ошибка: \r\n{ex.Message}");
+		}
 	}
 }
