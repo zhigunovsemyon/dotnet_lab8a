@@ -12,6 +12,6 @@ public partial class FormMain : Form
 		if (DialogResult.OK != this.openFileDialog.ShowDialog()) {
 			return;
 		}
-		
+		this.textBoxPath.Text = this.openFileDialog.FileName;
 	}
 }
