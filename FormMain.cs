@@ -9,8 +9,8 @@ public partial class FormMain : Form
 	public FormMain ()
 	{
 		this.InitializeComponent();
-		this._watcher.NotifyFilter = NotifyFilters.LastWrite 
-			| NotifyFilters.Security 
+		this._watcher.NotifyFilter = NotifyFilters.LastWrite
+			| NotifyFilters.Security
 			| NotifyFilters.Attributes;
 
 		this._watcher.Changed += Load_File;
@@ -36,17 +36,30 @@ public partial class FormMain : Form
 	}
 
 	/// <summary> Обработка по обновлению выводимого текста </summary>
-	private void Load_File(object? sender, EventArgs e)
+	private void Load_File (object? sender, EventArgs e)
 	{
-		this._watcher.EnableRaisingEvents = true;
 		var filename = this.openFileDialog.FileName;
+		Thread.Sleep(TimeSpan.FromSeconds(0.11));
+		var tb = this.textBoxFile;
+		tb.Invoke(() => { tb.Clear(); });
 
-		using var file = File.OpenText(filename);
-		this.textBoxFile.Text = file.ReadToEnd();
+		try {
+			using var file = File.OpenText(filename);
+			tb.Invoke(() => {
+				while (!file.EndOfStream) {
+					tb.Text += file.ReadLine() + "\r\n";
+				}
+			});
+			this._watcher.EnableRaisingEvents = true;
+		}
+		catch (System.Exception ex) {
+			MessageBox.Show($"При чтении {filename} возникла ошибка: \r\n{ex.Message}");
+		}
+
 	}
 
 	/// <summary> Сброс полей и наблюдателя </summary>
-	private void DropTextFile (object? sender, EventArgs e) 
+	private void DropTextFile (object? sender, EventArgs e)
 	{
 		this._watcher.EnableRaisingEvents = false;
 		this.textBoxFile.Clear();
