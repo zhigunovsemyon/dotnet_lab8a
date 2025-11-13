@@ -57,12 +57,16 @@
 			// 
 			// textBoxFile
 			// 
+			this.textBoxFile.AcceptsTab = true;
 			this.textBoxFile.Dock = DockStyle.Fill;
+			this.textBoxFile.Font = new Font("Consolas", 11F);
 			this.textBoxFile.Location = new Point(5, 5);
 			this.textBoxFile.Multiline = true;
 			this.textBoxFile.Name = "textBoxFile";
+			this.textBoxFile.ScrollBars = ScrollBars.Both;
 			this.textBoxFile.Size = new Size(486, 297);
 			this.textBoxFile.TabIndex = 0;
+			this.textBoxFile.WordWrap = false;
 			// 
 			// tableLayoutPanel2
 			// 

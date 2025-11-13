@@ -41,11 +41,11 @@ public partial class FormMain : Form
 		this._watcher.EnableRaisingEvents = true;
 		var filename = this.openFileDialog.FileName;
 
-		using (var file = File.OpenText(filename)) {
-			this.textBoxFile.Text = file.ReadToEnd();
-		}
+		using var file = File.OpenText(filename);
+		this.textBoxFile.Text = file.ReadToEnd();
 	}
 
+	/// <summary> Сброс полей и наблюдателя </summary>
 	private void DropTextFile (object? sender, EventArgs e) 
 	{
 		this._watcher.EnableRaisingEvents = false;
