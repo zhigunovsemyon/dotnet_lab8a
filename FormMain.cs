@@ -1,15 +1,17 @@
-namespace dotnet_lab8a
-{
-	public partial class FormMain : Form
-	{
-		public FormMain ()
-		{
-			InitializeComponent();
-		}
+namespace dotnet_lab8a;
 
-		private void button1_Click (object sender, EventArgs e)
-		{
-			this.openFileDialog.ShowDialog();
+/// <summary> Форма редактора </summary>
+public partial class FormMain : Form
+{
+	/// <summary> Конструктор формы </summary>
+	public FormMain () => this.InitializeComponent();
+
+	/// <summary> Обработка нажатия на кнопку выбора файла  </summary>
+	private void buttonSelectFile_Click (object sender, EventArgs e)
+	{
+		if (DialogResult.OK != this.openFileDialog.ShowDialog()) {
+			return;
 		}
+		
 	}
 }

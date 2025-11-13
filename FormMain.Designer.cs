@@ -105,7 +105,7 @@
 			this.buttonSelectFile.TabIndex = 2;
 			this.buttonSelectFile.Text = "Открыть";
 			this.buttonSelectFile.UseVisualStyleBackColor = true;
-			this.buttonSelectFile.Click += this.button1_Click;
+			this.buttonSelectFile.Click += this.buttonSelectFile_Click;
 			// 
 			// openFileDialog
 			// 
